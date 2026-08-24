@@ -1,0 +1,2 @@
+<?php $dir = __DIR__; $currentImages = []; for ($i = 1; $i <= 19; $i++) { if (file_exists($dir . "/assets/images/model$i.webp")) { $currentImages[] = "assets/images/model$i.webp"; } elseif (file_exists($dir . "/assets/images/model$i.webp")) { $currentImages[] = "assets/images/model$i.webp"; } elseif (file_exists($dir . "/assets/images/model$i.webp")) { $currentImages[] = "assets/images/model$i.webp"; } } echo count($currentImages);
+

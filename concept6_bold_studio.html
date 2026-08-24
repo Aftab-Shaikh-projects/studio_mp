@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept 6: The Bold Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@500;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --color-black: #080808;
+            --color-white: #FFFFFF;
+            --color-yellow: #FDF629;
+            --color-grey: #9B9B9B;
+            --color-border: #292929;
+            
+            --font-head: 'Archivo Black', sans-serif;
+            --font-body: 'Manrope', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            font-family: var(--font-body);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Bold Commercial Header */
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 2px solid var(--color-border);
+            box-sizing: border-box;
+            background: var(--color-black);
+            z-index: 10;
+        }
+        
+        .logo {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            color: var(--color-white);
+            text-decoration: none;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+        .logo span { color: var(--color-yellow); }
+        
+        nav {
+            display: flex;
+            gap: 40px;
+        }
+        
+        nav a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        /* Underline Hover */
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0%;
+            height: 3px;
+            background-color: var(--color-yellow);
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        nav a:hover::after { width: 100%; }
+
+        /* Heavy CTA */
+        .cta {
+            background-color: var(--color-yellow);
+            color: var(--color-black);
+            text-decoration: none;
+            font-family: var(--font-head);
+            font-size: 1rem;
+            padding: 15px 30px;
+            text-transform: uppercase;
+            transition: transform 0.2s, box-shadow 0.2s;
+            line-height: 1;
+        }
+        
+        .cta:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 4px 4px 0px var(--color-white);
+        }
+
+        /* Hero Preview Area (To show context) */
+        .hero-preview {
+            flex-grow: 1;
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: var(--font-head);
+            font-size: 5rem;
+            line-height: 0.9;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+        }
+        
+        .label {
+            font-family: var(--font-mono);
+            color: var(--color-yellow);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .photo {
+            background: var(--color-border);
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%);
+            transition: filter 0.5s;
+        }
+        .photo:hover { filter: grayscale(0%); }
+    </style>
+</head>
+<body>
+    
+    <header id="main-header">
+        <a href="#" class="logo">MP<span>STUDIO</span></a>
+        
+        <nav>
+            <a href="#">Work</a>
+            <a href="#">Services</a>
+            <a href="#">Pricing</a>
+            <a href="#">About</a>
+        </nav>
+        
+        <a href="#" class="cta">PLAN A SHOOT</a>
+    </header>
+
+    <div class="hero-preview">
+        <div>
+            <span class="label">EST. 2017 &mdash; GHANSOLI</span>
+            <h1 id="hero-title">BUILT TO SELL.<br><span style="color: var(--color-yellow);">MADE TO</span><br>REMEMBER.</h1>
+            <p style="color: var(--color-grey); font-size: 1.2rem; max-width: 400px; line-height: 1.5;">Concept 6: The Bold Studio aesthetic relies on heavy typography, maximum contrast, and striking photography grids.</p>
+        </div>
+        <div class="photo-grid">
+            <div class="photo" style="background-image: url('https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&q=80&w=800');"></div>
+            <div class="photo" style="background-image: url('https://images.unsplash.com/photo-1605170439002-90845e8c0137?auto=format&fit=crop&q=80&w=800'); margin-top: 40px;"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.from("header", { y: -100, opacity: 0, duration: 1, ease: "power4.out" });
+            gsap.from("#hero-title", { opacity: 0, x: -50, duration: 1, delay: 0.3, ease: "power3.out" });
+            gsap.from(".photo", { opacity: 0, y: 50, duration: 1, stagger: 0.2, delay: 0.5, ease: "power3.out" });
+        });
+    </script>
+</body>
+</html>

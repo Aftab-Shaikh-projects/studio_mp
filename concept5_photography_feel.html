@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept 5: The Viewfinder Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --color-yellow: #FDF629;
+            --color-white: #FDFBF7;
+            --color-red: #FF3333;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #111;
+            color: var(--color-white);
+            font-family: 'Space Mono', monospace; /* Technical Camera Font */
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* The Background Photo */
+        .bg-photo {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            /* Using a high-end editorial portrait from Unsplash */
+            background-image: url('https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.8;
+            filter: contrast(1.1) brightness(0.9);
+            z-index: 0;
+        }
+
+        /* The Viewfinder HUD Overlay */
+        .hud-layer {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 10;
+            pointer-events: none; /* Let clicks pass to links */
+            padding: 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* HUD Top Bar */
+        .hud-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .rec-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--color-red);
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+        .rec-dot {
+            width: 12px; height: 12px;
+            background: var(--color-red);
+            border-radius: 50%;
+            animation: blink 1.2s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            text-align: center;
+            pointer-events: auto;
+            text-decoration: none;
+            color: var(--color-white);
+        }
+        .logo span { color: var(--color-yellow); }
+
+        .battery { font-size: 0.9rem; opacity: 0.7; }
+
+        /* HUD Center Content */
+        .hud-center {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-grow: 1;
+            padding: 0 40px;
+        }
+
+        /* Crosshair */
+        .crosshair {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px; height: 40px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+        }
+        .crosshair::before { content: ''; position: absolute; top: -10px; left: 50%; width: 1px; height: 60px; background: rgba(255,255,255,0.3); }
+        .crosshair::after { content: ''; position: absolute; top: 50%; left: -10px; width: 60px; height: 1px; background: rgba(255,255,255,0.3); }
+
+        /* Camera Menu (Navigation) */
+        nav {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            pointer-events: auto;
+            text-align: right;
+        }
+        
+        nav a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.7;
+            transition: all 0.3s;
+            position: relative;
+        }
+        nav a:hover, nav a.active {
+            opacity: 1;
+            color: var(--color-yellow);
+            transform: translateX(-10px);
+        }
+        nav a.active::after {
+            content: '◄';
+            position: absolute;
+            right: -25px;
+            color: var(--color-yellow);
+        }
+
+        /* HUD Bottom Bar */
+        .hud-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        
+        .camera-stats {
+            display: flex;
+            gap: 30px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+        .stat span { opacity: 0.5; font-size: 0.8rem; display: block; margin-bottom: 2px; }
+
+        .cta {
+            border: 1px solid var(--color-yellow);
+            color: var(--color-yellow);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            pointer-events: auto;
+            transition: all 0.3s;
+            background: rgba(253, 246, 41, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        .cta:hover {
+            background: var(--color-yellow);
+            color: #000;
+        }
+        
+        /* Auto Focus Brackets */
+        .af-bracket {
+            position: absolute;
+            width: 100px; height: 100px;
+            border: 2px solid rgba(253, 246, 41, 0.5);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            border-radius: 10px;
+            display: flex; justify-content: space-between; align-items: stretch;
+            flex-direction: column;
+            pointer-events: none;
+        }
+        .af-bracket::before, .af-bracket::after {
+            content:''; height: 20px; width: 100%; border: inherit; border-color: var(--color-yellow);
+        }
+        .af-bracket::before { border-bottom: none; border-radius: 10px 10px 0 0; }
+        .af-bracket::after { border-top: none; border-radius: 0 0 10px 10px; }
+
+    </style>
+</head>
+<body>
+    
+    <div class="bg-photo" id="bg"></div>
+    
+    <!-- Auto Focus Box on the subject -->
+    <div class="af-bracket" id="focus-box"></div>
+
+    <div class="hud-layer">
+        
+        <!-- Top -->
+        <div class="hud-top">
+            <div class="rec-indicator"><div class="rec-dot"></div> REC</div>
+            <a href="#" class="logo">MP<span>STUDIO</span></a>
+            <div class="battery">BAT 100%</div>
+        </div>
+        
+        <!-- Center -->
+        <div class="hud-center">
+            <div style="width: 200px;"></div> <!-- Spacer -->
+            <div class="crosshair"></div>
+            <nav id="menu">
+                <a href="#" class="active">01. WORK</a>
+                <a href="#">02. SERVICES</a>
+                <a href="#">03. PRICING</a>
+                <a href="#">04. ABOUT</a>
+            </nav>
+        </div>
+        
+        <!-- Bottom -->
+        <div class="hud-bottom">
+            <div class="camera-stats">
+                <div class="stat"><span>ISO</span>400</div>
+                <div class="stat"><span>APERTURE</span>F/2.8</div>
+                <div class="stat"><span>SHUTTER</span>1/125</div>
+                <div class="stat"><span>WB</span>5600K</div>
+            </div>
+            <a href="#" class="cta">PLAN A SHOOT</a>
+        </div>
+        
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const tl = gsap.timeline();
+            
+            // Camera Turn On Effect
+            tl.fromTo("#bg", 
+                { filter: "brightness(0) contrast(1)", scale: 1.1 },
+                { filter: "brightness(0.9) contrast(1.1)", scale: 1, duration: 2, ease: "power2.out" }
+            )
+            .fromTo(".hud-layer",
+                { opacity: 0 },
+                { opacity: 1, duration: 1 },
+                "-=1"
+            )
+            // Auto Focus beep animation
+            .fromTo("#focus-box", 
+                { scale: 1.5, opacity: 0, borderColor: "rgba(255,255,255,0.5)" },
+                { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" },
+                "-=0.5"
+            )
+            .to("#focus-box", { opacity: 0.5, duration: 0.2, repeat: 1, yoyo: true })
+            .to("#focus-box", { borderColor: "var(--color-yellow)", duration: 0.1 });
+        });
+    </script>
+</body>
+</html>

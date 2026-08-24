@@ -1,0 +1,7 @@
+# Prevent Directory Listing for Admin Folder
+Options -Indexes
+
+# Block access to hidden files
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

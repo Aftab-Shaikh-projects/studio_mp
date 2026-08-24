@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /process_contact.php
+
+Sitemap: https://yourdomain.com/sitemap.xml

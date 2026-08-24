@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept 4: Split Dynamic Pills</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --color-bg: #FDFBF7;       /* Soft Warm Cream */
+            --color-text: #1A1A1A;     /* Deep Charcoal */
+            --color-header: rgba(255, 255, 255, 0.85); /* Frost Glass */
+            --color-border: rgba(26, 26, 26, 0.08); 
+            --color-accent: #FDF629;   /* Brand Signature Yellow */
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: 'Manrope', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        /* Split Header Layout */
+        .header-wrapper {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            right: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            pointer-events: none; /* Let clicks pass through empty space */
+        }
+
+        .pill {
+            background: var(--color-header);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 40px;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 10px 30px rgba(26, 26, 26, 0.05);
+            pointer-events: auto; /* Re-enable clicks for the pills */
+            display: flex;
+            align-items: center;
+            opacity: 0; /* GSAP Intro */
+        }
+
+        /* Logo Pill */
+        .logo-pill {
+            padding: 12px 25px;
+            transition: transform 0.3s ease;
+        }
+        .logo-pill:hover { transform: scale(1.05); }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--color-text);
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-dot {
+            width: 8px; height: 8px;
+            background: var(--color-accent);
+            border-radius: 50%;
+        }
+
+        /* Nav Pill */
+        .nav-pill {
+            padding: 6px;
+            gap: 5px;
+        }
+
+        .nav-pill a.nav-link {
+            color: #737373;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-pill a.nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(26, 26, 26, 0.05);
+            border-radius: 30px;
+            z-index: -1;
+            transform: scale(0.8);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-pill a.nav-link:hover {
+            color: var(--color-text);
+        }
+        .nav-pill a.nav-link:hover::before {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* Circle CTA */
+        .cta-circle {
+            background-color: var(--color-accent);
+            color: #080808;
+            text-decoration: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 15px rgba(253, 246, 41, 0.3);
+            margin-left: 5px;
+        }
+        
+        .cta-circle:hover {
+            transform: rotate(-45deg) scale(1.1);
+            box-shadow: 0 8px 20px rgba(253, 246, 41, 0.4);
+        }
+
+        .title-wrapper { overflow: hidden; }
+    </style>
+</head>
+<body>
+    
+    <div class="header-wrapper">
+        <!-- Left Pill: Logo -->
+        <div class="pill logo-pill" id="pill-left">
+            <a href="#" class="logo">
+                <div class="logo-dot"></div> MP STUDIO
+            </a>
+        </div>
+
+        <!-- Right Pill: Nav & CTA -->
+        <div class="pill nav-pill" id="pill-right">
+            <a href="#" class="nav-link">Work</a>
+            <a href="#" class="nav-link">Services</a>
+            <a href="#" class="nav-link">Pricing</a>
+            <a href="#" class="nav-link">About</a>
+            <a href="#" class="cta-circle" title="Plan a Shoot">↗</a>
+        </div>
+    </div>
+
+    <div style="text-align: center;">
+        <div class="title-wrapper">
+            <h1 id="main-title" style="font-size: 3rem; margin-bottom: 10px; font-weight: 800; letter-spacing: -1px; transform: translateY(100%);">SPLIT DYNAMIC PILLS</h1>
+        </div>
+        <p id="sub-title" style="color: #737373; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem; opacity: 0;">Concept 4</p>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const tl = gsap.timeline();
+            
+            // Slide pills in from edges
+            tl.fromTo("#pill-left", 
+                { x: -50, opacity: 0 },
+                { x: 0, opacity: 1, duration: 1, ease: "power3.out" }
+            )
+            .fromTo("#pill-right", 
+                { x: 50, opacity: 0 },
+                { x: 0, opacity: 1, duration: 1, ease: "power3.out" },
+                "-=1"
+            )
+            .to("#main-title",
+                { y: "0%", duration: 0.8, ease: "power4.out" },
+                "-=0.5"
+            )
+            .to("#sub-title",
+                { opacity: 1, duration: 0.8 },
+                "-=0.4"
+            );
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept 1: Digital Viewfinder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-black: #080808;
+            --color-yellow: #FDF629;
+            --color-white: #F5F3EB;
+            --color-red: #FF3333;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            font-family: 'Space Mono', monospace;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        /* Viewfinder Grid Lines */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+            pointer-events: none;
+        }
+        body::before { top: 50%; left: 0; width: 100%; height: 1px; }
+        body::after { top: 0; left: 50%; width: 1px; height: 100%; }
+        
+        .viewfinder-corner {
+            position: absolute;
+            width: 30px; height: 30px;
+            border: 2px solid var(--color-white);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        .tl { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+        .tr { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+        .bl { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+        .br { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+        /* Header */
+        header {
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+        
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: var(--color-white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo span { color: var(--color-yellow); }
+        
+        .camera-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        nav a::before, nav a::after {
+            position: absolute;
+            top: 0;
+            opacity: 0;
+            transition: all 0.2s;
+            color: var(--color-yellow);
+        }
+        nav a::before { content: '['; left: -10px; }
+        nav a::after { content: ']'; right: -10px; }
+        
+        nav a:hover { color: var(--color-yellow); }
+        nav a:hover::before { opacity: 1; left: -15px; }
+        nav a:hover::after { opacity: 1; right: -15px; }
+
+        .cta {
+            border: 1px solid var(--color-white);
+            padding: 8px 15px;
+            color: var(--color-white);
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .cta:hover {
+            border-color: var(--color-yellow);
+            color: var(--color-yellow);
+        }
+        
+        .rec-dot {
+            width: 8px; height: 8px;
+            background: var(--color-red);
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+    <div class="viewfinder-corner tl"></div>
+    <div class="viewfinder-corner tr"></div>
+    <div class="viewfinder-corner bl"></div>
+    <div class="viewfinder-corner br"></div>
+
+    <header>
+        <div style="display: flex; align-items: center; gap: 30px;">
+            <a href="#" class="logo">MP<span>STUDIO</span></a>
+            <div class="camera-stats">
+                <span>ISO 400</span>
+                <span>F/2.8</span>
+                <span>1/125</span>
+            </div>
+        </div>
+        
+        <nav>
+            <a href="#">Work</a>
+            <a href="#">Services</a>
+            <a href="#">Pricing</a>
+            <a href="#">About</a>
+        </nav>
+        
+        <a href="#" class="cta"><div class="rec-dot"></div> PLAN A SHOOT</a>
+    </header>
+
+    <div style="text-align: center;">
+        <h1 style="font-family: sans-serif; font-size: 3rem; margin-bottom: 10px;">DIGITAL VIEWFINDER</h1>
+        <p style="color: var(--color-yellow);">Concept 1</p>
+    </div>
+</body>
+</html>

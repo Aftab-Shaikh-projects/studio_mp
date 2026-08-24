@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept 3: Premium Light (Animated)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --color-bg: #FDFBF7;       /* Soft Warm Cream */
+            --color-text: #1A1A1A;     /* Deep Charcoal */
+            --color-header: rgba(255, 255, 255, 0.7); /* Soft Glass */
+            --color-border: rgba(26, 26, 26, 0.1); 
+            --color-accent: #FDF629;   /* Brand Signature Yellow */
+            --color-header-text: #1A1A1A;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: 'Manrope', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        /* Floating Lens Ring Header with Glassmorphism */
+        header {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-header);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            box-shadow: 0 20px 40px rgba(42, 40, 38, 0.08);
+            opacity: 0; /* For GSAP intro */
+            /* Subtle texture */
+            background-image: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 4px,
+                rgba(42, 40, 38, 0.015) 4px,
+                rgba(42, 40, 38, 0.015) 8px
+            );
+        }
+        
+        .logo {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--color-header-text);
+            text-decoration: none;
+            padding-left: 10px;
+            letter-spacing: 1px;
+            display: flex;
+            overflow: hidden;
+        }
+        
+        .logo-char {
+            display: inline-block;
+        }
+        .logo span { font-weight: 400; color: #737373; } /* Muted Grey */
+        
+        nav {
+            display: flex;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 6px;
+            border-radius: 30px;
+            border: 1px solid var(--color-border);
+            position: relative;
+        }
+        
+        nav a {
+            color: #737373;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            position: relative;
+            z-index: 2;
+            transition: color 0.4s ease;
+        }
+        
+        /* Advanced Hover Effect */
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--color-accent);
+            border-radius: 20px;
+            z-index: -1;
+            transform: scale(0.5);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        nav a:hover {
+            color: var(--color-text); 
+        }
+        
+        nav a:hover::before {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .cta {
+            background-color: var(--color-accent);
+            color: #080808; /* Deep black text on yellow */
+            text-decoration: none;
+            font-size: 0.8rem;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(253, 246, 41, 0.3); /* Yellow glow */
+        }
+        
+        .cta span {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta .arrow {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: inline-block;
+        }
+
+        .cta::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.6s ease;
+            z-index: 1;
+        }
+        
+        .cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(42, 40, 38, 0.25);
+        }
+        
+        .cta:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        .cta:hover::after {
+            left: 100%;
+        }
+        
+        .title-wrapper { overflow: hidden; }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <a href="#" class="logo">
+            <div class="logo-char">M</div>
+            <div class="logo-char">P</div>
+            <div class="logo-char"><span>S</span></div>
+            <div class="logo-char"><span>T</span></div>
+            <div class="logo-char"><span>U</span></div>
+            <div class="logo-char"><span>D</span></div>
+            <div class="logo-char"><span>I</span></div>
+            <div class="logo-char"><span>O</span></div>
+        </a>
+        
+        <nav>
+            <a href="#" class="nav-item">Work</a>
+            <a href="#" class="nav-item">Services</a>
+            <a href="#" class="nav-item">Pricing</a>
+            <a href="#" class="nav-item">About</a>
+        </nav>
+        
+        <a href="#" class="cta">
+            <span>PLAN A SHOOT</span>
+            <span class="arrow">→</span>
+        </a>
+    </header>
+
+    <div style="text-align: center;">
+        <div class="title-wrapper">
+            <h1 id="main-title" style="font-size: 3rem; margin-bottom: 10px; font-weight: 800; letter-spacing: -1px; transform: translateY(100%);">ELEGANCE IN MOTION</h1>
+        </div>
+        <p id="sub-title" style="color: #8C857D; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem; opacity: 0;">Hover over the menu items</p>
+    </div>
+
+    <script>
+        // Intro Animations using GSAP
+        document.addEventListener("DOMContentLoaded", () => {
+            const tl = gsap.timeline();
+            
+            // Drop in header
+            tl.fromTo("#main-header", 
+                { y: -50, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1, ease: "power3.out" }
+            )
+            // Stagger logo characters
+            .fromTo(".logo-char",
+                { y: 20, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, ease: "power3.out" },
+                "-=0.5"
+            )
+            // Reveal Nav Items
+            .fromTo(".nav-item",
+                { opacity: 0, x: -10 },
+                { opacity: 1, x: 0, duration: 0.5, stagger: 0.1, ease: "power2.out" },
+                "-=0.4"
+            )
+            // Pop in CTA button
+            .fromTo(".cta",
+                { scale: 0.9, opacity: 0 },
+                { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.5)" },
+                "-=0.4"
+            )
+            // Reveal page title
+            .to("#main-title",
+                { y: "0%", duration: 0.8, ease: "power4.out" },
+                "-=0.5"
+            )
+            .to("#sub-title",
+                { opacity: 1, duration: 0.8 },
+                "-=0.4"
+            );
+        });
+    </script>
+</body>
+</html>
